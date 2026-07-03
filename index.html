@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Deeds | Making Goodness Visible</title>
+    <style>
+        /* --- Core Theme & Variables --- */
+        :root {
+            --bg-dark: #0f0518;       /* Very Dark Purple */
+            --bg-mid: #230b3a;        /* Mid Dark Purple */
+            --primary: #7c3aed;       /* Violet */
+            --primary-light: #a78bfa; /* Light Purple */
+            --text-main: #f3f4f6;     /* Off-White */
+            --text-muted: #c4b5fd;    /* Soft Violet */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            color: var(--text-main);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(15, 5, 24, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Using a CSS circle to mimic the shape of your provided logo */
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* --- Layout & Sections --- */
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bg-alt {
+            background-color: var(--bg-mid);
+            max-width: 100%;
+            border-top: 1px solid rgba(167, 139, 250, 0.1);
+            border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--bg-mid) 0%, var(--bg-dark) 100%);
+            padding-top: 80px; /* Offset for nav */
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--text-main), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .scroll-down {
+            margin-top: 3rem;
+            font-size: 2rem;
+            color: var(--primary);
+            animation: bounce 2s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* --- Split Content (Text + Image) --- */
+        .split-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .split-content {
+            flex: 1;
+        }
+
+        .split-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .split-image::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(124, 58, 237, 0.3), transparent);
+        }
+
+        .split-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* This filter keeps any image styled in your purple/violet theme */
+            filter: grayscale(20%) sepia(20%) hue-rotate(220deg);
+        }
+
+        /* --- Lists / Grid --- */
+        .custom-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .custom-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(35, 11, 58, 0.5);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+        }
+
+        .card h3 {
+            color: var(--primary-light);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            background-color: #08020d;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for mobile */
+            .hero h1 { font-size: 3rem; }
+            .split-section { flex-direction: column; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <div class="logo-icon">G</div>
+            Good Deeds
+        </a>
+        <div class="nav-links">
+            <a href="#mission">Our Mission</a>
+            <a href="#problem">The Problem</a>
+            <a href="#solution">Solution</a>
+            <a href="#vision">Vision</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Making Goodness Visible.</h1>
+        <p>A social platform where every act of kindness is seen, verified, and inspires another.</p>
+        <a href="#problem" class="scroll-down">↓</a>
+    </header>
+
+    <!-- The Problem -->
+    <section id="problem" class="split-section">
+        <div class="split-content">
+            <h2 style="text-align: left;">The Problem We See</h2>
+            <p>Every day, billions of acts of kindness happen, yet most remain invisible. Because goodness isn't visible, we face a crisis of inspiration.</p>
+            <ul class="custom-list">
+                <li>NGOs struggle to showcase their real impact and build public trust.</li>
+                <li>CSR initiatives often go unnoticed despite creating meaningful change.</li>
+                <li>Society celebrates wealth and status more than character and contribution.</li>
+                <li>Positive actions rarely inspire others because they are never seen.</li>
+            </ul>
+            <p style="margin-top: 2rem; font-size: 1.3rem; color: var(--text-main);">
+                When good deeds disappear, so do the opportunities to inspire millions more.
+            </p>
+        </div>
+        <div class="split-image">
+            <!-- Updated to an action of goodness: Volunteers preparing and sharing food -->
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=800&q=80" alt="Volunteers sharing food and helping the community">
+        </div>
+    </section>
+
+    <!-- The Solution / How it works -->
+    <div class="bg-alt">
+        <section id="solution">
+            <h2>Our Solution</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                We're building a social platform designed exclusively for good deeds. Instead of competing over possessions, we compete to create a better world.
+            </p>
+            
+            <div class="grid-cards">
+                <div class="card">
+                    <h3>Share</h3>
+                    <p>Upload your good deeds through photos, videos, or stories to a community that cares.</p>
+                </div>
+                <div class="card">
+                    <h3>Verify</h3>
+                    <p>AI and community verification ensure every act is authentic and impactful.</p>
+                </div>
+                <div class="card">
+                    <h3>Earn</h3>
+                    <p>Every verified deed earns Good Deed Points (GDP) that build your public Character Score.</p>
+                </div>
+                <div class="card">
+                    <h3>Exchange</h3>
+                    <p>Community and real-world commodity exchange with your GDP turns kindness into something people want to replicate.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Why It Matters -->
+    <section id="matters" class="split-section" style="flex-direction: row-reverse;">
+        <div class="split-content">
+            <h2 style="text-align: left;">Why It Matters</h2>
+            <p>Imagine a world where good deeds inspire more good deeds.</p>
+            <ul class="custom-list">
+                <li>NGOs earn greater trust and attract more support.</li>
+                <li>CSR initiatives receive the recognition they deserve.</li>
+                <li>Character is valued as much as achievement and wealth.</li>
+                <li>Social media becomes a place where positivity spreads faster than negativity.</li>
+            </ul>
+            <p style="margin-top: 2rem; font-size: 1.3rem; color: var(--text-main);">
+                When goodness becomes visible, it becomes contagious.
+            </p>
+        </div>
+        <div class="split-image">
+            <!-- Updated to an action of goodness: Community members working together on an environmental project -->
+            <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80" alt="Community members working together to plant trees">
+        </div>
+    </section>
+
+    <!-- Our Vision -->
+    <div class="bg-alt">
+        <section id="vision" style="text-align: center; max-width: 900px;">
+            <h2>Our Vision</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 2rem;">
+                We envision a world where people are recognized not by what they own, but by the <span class="highlight">good they do</span>.
+            </p>
+            <p>
+                A world where kindness is visible, trusted, and celebrated—not to encourage showing off, but to inspire others. By making good deeds easy to share, verify, and recognize, we hope to create a ripple effect where every act of kindness encourages many more.
+            </p>
+            <div style="margin-top: 3rem; padding: 2rem; border: 1px solid var(--primary); border-radius: 10px; background: rgba(124, 58, 237, 0.1);">
+                <h3 style="color: var(--text-main); font-size: 1.5rem; margin-bottom: 0;">
+                    Make goodness visible. Make it trusted. Make it contagious.
+                </h3>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Good Deeds. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
